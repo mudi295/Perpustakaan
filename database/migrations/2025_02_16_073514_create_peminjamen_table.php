@@ -15,12 +15,36 @@ class CreatePeminjamenTable extends Migration
     {
         Schema::create('peminjamen', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onUpdate('cascade')->onDelete('cascade');
-            $table->foreignId('buku_id')->constrained()->onUpdate('cascade')->onDelete('cascade');
-            $table->date('tanggal_peminjaman');
-            $table->date('tanggal_pengembalian');
-            $table->integer('durasi');
-            $table->enum('status',['Dipinjam','Dikembalikan']);
+
+            // Relasi ke users & bukus
+            $table->foreignId('user_id')
+                  ->constrained()
+                  ->onUpdate('cascade')
+                  ->onDelete('cascade');
+
+            $table->foreignId('buku_id')
+                  ->constrained()
+                  ->onUpdate('cascade')
+                  ->onDelete('cascade');
+
+            // Tanggal & durasi
+            $table->date('tanggal_peminjaman');          // tanggal mulai pinjam
+            $table->integer('durasi');                   // lama pinjam (hari)
+
+            // Tanggal jatuh tempo (rencana kembali = tanggal_peminjaman + durasi)
+            $table->date('tanggal_jatuh_tempo');
+
+            // Tanggal pengembalian real (saat admin konfirmasi pengembalian)
+            $table->date('tanggal_pengembalian')->nullable(); // null kalau belum dikembalikan
+
+            // Status peminjaman
+            $table->enum('status', [
+                    'Menunggu_Konfirmasi',  // user sudah klik "kembalikan buku", nunggu admin
+                    'Dipinjam',             // buku masih di user
+                    'Dikembalikan',         // admin sudah konfirmasi pengembalian
+                    'Ditolak'               // kalau suatu saat kamu mau fitur tolak pengajuan
+                ])->default('Dipinjam');
+
             $table->timestamps();
         });
     }

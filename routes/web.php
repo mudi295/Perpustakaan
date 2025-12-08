@@ -3,6 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Models\User;
 use App\Models\buku;
+use App\Models\peminjaman;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\bukuController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -30,36 +34,25 @@ Route::middleware('auth')->group(function () {
     Route::post('/pinjam/{buku}', 'bukuController@pinjam')->name('pinjam');
     Route::get('/riwayat', 'bukuController@riwayat')->name('riwayat');
 
-    Route::get('/kembalikan/{peminjaman}', 'bukuController@kembalikan')->name('kembalikan');
-    Route::post('/kembali/{peminjaman}', 'bukuController@kembali')->name('kembali');
+
+    Route::get('/kembalikan/{id}', [bukuController::class, 'kembalikanBuku'])->name('kembalikan');
 
 
-    Route::get('/pengguna', 'AdminController@pengguna')->name('admin.pengguna');
+    Route::get('/dashboard', 'AdminController@dashboard')->name('admin.dashboard');
 
-    Route::get('/vtambahuser', 'AdminController@vtambahuser')->name('vtambahuser');
-    Route::post('/tambahuser', 'AdminController@tambahuser')->name('tambahuser');
-
-    Route::get('/vedituser/{user}', 'AdminController@vedituser')->name('vedituser');
-    Route::post('/edituser/{user}', 'AdminController@edituser')->name('edituser');
-
-    Route::get('/hapususer/{user}', function(user $user) {
-        $user->delete();
-        return back()->with('status','Berhasil hapus : ' .$user->nama);
-    })->name('hapususer');
+    Route::get('/riwayatPeminjaman', 'AdminController@riwayatPeminjaman')->name('admin.riwayatPeminjaman');
     
-    Route::get('/index', 'AdminController@index')->name('admin.index');
-
-    Route::get('/vtambahbuku', 'AdminController@vtambahbuku')->name('vtambahbuku');
-    Route::post('/tambahbuku', 'AdminController@tambahbuku')->name('tambahbuku');
-
-    Route::get('/veditbuku/{buku}', 'AdminController@veditbuku')->name('veditbuku');
-    Route::post('/editbuku/{buku}', 'AdminController@editbuku')->name('editbuku');
     
-    Route::get('/hapusbuku/{buku}', function(buku $buku) {
-        $buku->delete();
-        return back()->with('status','Berhasil hapus : ' .$buku->judul);
-    })->name('hapusbuku');
+    //MANAJEMEN BUKU
+    Route::get('/manajemenBuku', 'AdminController@manajemenBuku')->name('admin.manajemenBuku');
+
+    Route::post('/tambahBuku', 'AdminController@tambahBuku')->name('tambahBuku');
+    Route::post('/updateBuku/{buku}', 'AdminController@updateBuku')->name('updateBuku');
+    Route::delete('/deleteBuku/{buku}', [AdminController::class, 'deleteBuku'])->name('deleteBuku');
+
+    //KONFIRMASI PEMINJAMAN
+    Route::get('/admin/peminjaman', [AdminController::class, 'peminjaman'])->name('admin.peminjaman');
+    Route::post('/admin/peminjaman/{id}/kembalikan', [AdminController::class, 'konfirmasiPengembalian'])->name('admin.konfirmasi');
 
 
-    Route::get('/riwayatBuku', 'AdminController@riwayatBuku')->name('admin.riwayatBuku');
 });

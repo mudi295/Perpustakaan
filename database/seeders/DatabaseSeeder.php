@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
             'nama'=>'Admin',
             'username'=>'admin',
             'password'=>bcrypt('admin'),
-            'kontak'=>822637362,
+            'NIM'=>20240040028,
             'role'=>'admin'
         ]);
 
@@ -50,7 +50,8 @@ class DatabaseSeeder extends Seeder
             'penerbit'=>'a',
             'tahun_terbit'=>2012,
             'keterangan'=>'ajsdnhkajshdkjasdkjasdkjanbskjdnaskjdbahsbf',
-            'foto'=>'img/buku1.jpg'
+            'foto'=>'img/buku1.jpg',
+            'stok'=>11
         ]);
 
         buku::create([
@@ -60,7 +61,8 @@ class DatabaseSeeder extends Seeder
             'penerbit'=>'b',
             'tahun_terbit'=>2012,
             'keterangan'=>'ajsdnhkajshdkjasdkjasdkjanbskjdnaskjdbahsbf',
-            'foto'=>'img/buku2.jpg'
+            'foto'=>'img/buku2.jpg',
+            'stok'=>11
         ]);
 
         buku::create([
@@ -70,7 +72,8 @@ class DatabaseSeeder extends Seeder
             'penerbit'=>'c',
             'tahun_terbit'=>2012,
             'keterangan'=>'ajsdnhkajshdkjasdkjasdkjanbskjdnaskjdbahsbf',
-            'foto'=>'img/buku3.jfif'
+            'foto'=>'img/buku3.jfif',
+            'stok'=>11
         ]);
 
         buku::create([
@@ -80,7 +83,8 @@ class DatabaseSeeder extends Seeder
             'penerbit'=>'d',
             'tahun_terbit'=>2012,
             'keterangan'=>'ajsdnhkajshdkjasdkjasdkjanbskjdnaskjdbahsbf',
-            'foto'=>'img/buku4.jfif'
+            'foto'=>'img/buku4.jfif',
+            'stok'=>11
         ]);
 
         buku::create([
@@ -90,7 +94,8 @@ class DatabaseSeeder extends Seeder
             'penerbit'=>'e',
             'tahun_terbit'=>2012,
             'keterangan'=>'ajsdnhkajshdkjasdkjasdkjanbskjdnaskjdbahsbf',
-            'foto'=>'img/buku5.jfif'
+            'foto'=>'img/buku5.jfif',
+            'stok'=>11
         ]);
 
         buku::create([
@@ -100,7 +105,8 @@ class DatabaseSeeder extends Seeder
             'penerbit'=>'f',
             'tahun_terbit'=>2012,
             'keterangan'=>'ajsdnhkajshdkjasdkjasdkjanbskjdnaskjdbahsbf',
-            'foto'=>'img/buku6.jfif'
+            'foto'=>'img/buku6.jfif',
+            'stok'=>11
         ]);
 
         buku::create([
@@ -110,7 +116,8 @@ class DatabaseSeeder extends Seeder
             'penerbit'=>'a',
             'tahun_terbit'=>2012,
             'keterangan'=>'ajsdnhkajshdkjasdkjasdkjanbskjdnaskjdbahsbf',
-            'foto'=>'img/buku1.jpg'
+            'foto'=>'img/buku1.jpg',
+            'stok'=>11
         ]);
 
         buku::create([
@@ -120,7 +127,8 @@ class DatabaseSeeder extends Seeder
             'penerbit'=>'b',
             'tahun_terbit'=>2012,
             'keterangan'=>'ajsdnhkajshdkjasdkjasdkjanbskjdnaskjdbahsbf',
-            'foto'=>'img/buku2.jpg'
+            'foto'=>'img/buku2.jpg',
+            'stok'=>11
         ]);
 
         buku::create([
@@ -130,7 +138,8 @@ class DatabaseSeeder extends Seeder
             'penerbit'=>'c',
             'tahun_terbit'=>2012,
             'keterangan'=>'ajsdnhkajshdkjasdkjasdkjanbskjdnaskjdbahsbf',
-            'foto'=>'img/buku3.jfif'
+            'foto'=>'img/buku3.jfif',
+            'stok'=>11
         ]);
 
         buku::create([
@@ -140,7 +149,8 @@ class DatabaseSeeder extends Seeder
             'penerbit'=>'d',
             'tahun_terbit'=>2012,
             'keterangan'=>'ajsdnhkajshdkjasdkjasdkjanbskjdnaskjdbahsbf',
-            'foto'=>'img/buku4.jfif'
+            'foto'=>'img/buku4.jfif',
+            'stok'=>11
         ]);
 
         buku::create([
@@ -150,7 +160,8 @@ class DatabaseSeeder extends Seeder
             'penerbit'=>'e',
             'tahun_terbit'=>2012,
             'keterangan'=>'ajsdnhkajshdkjasdkjasdkjanbskjdnaskjdbahsbf',
-            'foto'=>'img/buku5.jfif'
+            'foto'=>'img/buku5.jfif',
+            'stok'=>11
         ]);
 
         buku::create([
@@ -160,7 +171,8 @@ class DatabaseSeeder extends Seeder
             'penerbit'=>'f',
             'tahun_terbit'=>2012,
             'keterangan'=>'ajsdnhkajshdkjasdkjasdkjanbskjdnaskjdbahsbf',
-            'foto'=>'img/buku6.jfif'
+            'foto'=>'img/buku6.jfif',
+            'stok'=>11
         ]);
 
     }

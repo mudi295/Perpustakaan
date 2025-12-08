@@ -15,11 +15,11 @@ class CreateUsersTable extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
+            $table->bigInteger('NIM')->unsigned();
             $table->string('nama');
             $table->string('username');
             $table->string('password');
-            $table->integer('kontak');
-            $table->enum('role',['admin','mahasiswa']);
+            $table->enum('role',['admin','pengunjung']);
             $table->rememberToken();
             $table->timestamps();
         });

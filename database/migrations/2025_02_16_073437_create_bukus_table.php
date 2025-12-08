@@ -22,6 +22,7 @@ class CreateBukusTable extends Migration
             $table->integer('tahun_terbit');
             $table->string('keterangan');
             $table->string('foto');
+            $table->integer('stok');
             $table->timestamps();
         });
     }

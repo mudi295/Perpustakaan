@@ -21,34 +21,33 @@ class UserController extends Controller
         if(Auth::attempt($cek)){
             $user = auth::user();
             if($user->role == 'admin'){
-                return redirect()->route('admin.index')->with('status','Selamat Datang: '.$user->nama);
+                return redirect()->route('admin.dashboard')->with('status','Selamat Datang: '.$user->nama);
             }
             return redirect()->route('home')->with('status','Selamat Datang: '.$user->nama);
         }
         return back()->with('status','Username atau Password Salah!');
     }
-
     public function register(){
         return view('register');
     }
 
     public function postreg(Request $request){
         $request->validate([
+            'NIM'=>'required|min:10',
             'nama'=>'required',
-            'kontak'=>'required',
             'username'=>'required',
             'password'=>'required'
         ]);
 
         User::create([
+            'NIM'=>$request->NIM,
             'nama'=>$request->nama,
-            'kontak'=>$request->kontak,
             'username'=>$request->username,
             'password'=>bcrypt($request->password),
-            'role'=>'mahasiswa'
+            'role'=>'pengunjung'
         ]);
 
-        return redirect()->route('login')->with('status1','Berhasil Registrasi');
+        return redirect()->route('login')->with('status1','Berhasil Registrasi!');
     }
 
 
