@@ -304,6 +304,33 @@
         }
     }
 
+    .empty-state{
+    margin:60px auto;
+    max-width:520px;
+    padding:48px 28px;
+    border-radius:24px;
+    background:linear-gradient(180deg,rgba(15,23,42,.95),rgba(3,7,18,.92));
+    border:1px solid rgba(248,113,181,.25);
+    box-shadow:0 25px 55px rgba(0,0,0,.85);
+    text-align:center;
+}
+
+.empty-state h5{
+    font-weight:700;
+    margin-bottom:8px;
+    color:#FDF2F8;
+}
+
+.empty-state p{
+    font-size:.9rem;
+    color:#CBD5E1;
+}
+
+.empty-state i{
+    color:#F472B6;
+}
+
+
     @media (max-width: 576px) {
         .filter-group {
             width: 100%;
@@ -328,8 +355,8 @@
         }
     }
 </style>
-
-<div class="container" id="koleksi-buku">
+<div class="row">
+    <div class="container" id="koleksi-buku">
     <div class="books-section-wrapper">
 
         {{-- HEADER + FILTER --}}
@@ -341,7 +368,7 @@
                 </p>
             </div>
 
-            <form action="{{ route('home') }}" method="GET" class="filter-bar-form">
+            <form action="{{ route('daftarBuku') }}" method="GET" class="filter-bar-form">
                 {{-- Search --}}
                 <div class="filter-group flex-grow-1">
                     <label class="filter-label">Pencarian</label>
@@ -351,7 +378,7 @@
                             type="text"
                             name="q"
                             value="{{ request('q') }}"
-                            class="form-control filter-input"
+                            class="form-control filter-input text-light"
                             placeholder="Cari judul atau penulis...">
                     </div>
                 </div>
@@ -386,7 +413,7 @@
                         Terapkan
                     </button>
 
-                    <a href="{{ route('home') }}" class="btn btn-filter-reset">
+                    <a href="{{ route('daftarBuku') }}" class="btn btn-filter-reset">
                         Reset
                     </a>
                 </div>
@@ -433,4 +460,44 @@
         </div>
 
     </div>
+</div>
+@forelse ($data as $item)
+
+
+
+
+@empty
+    {{-- EMPTY STATE SEARCH / FILTER --}}
+    <div class="col-12">
+        <div class="empty-state">
+
+            <i class="fas fa-book-open fa-3x mb-3"></i>
+
+            <h5>Buku Tidak Ditemukan</h5>
+
+            <p>
+                @if(request('q') && request('kategori'))
+                    Tidak ada buku dengan kata kunci
+                    <b>"{{ request('q') }}"</b>
+                    pada kategori yang dipilih.
+                @elseif(request('q'))
+                    Tidak ada buku dengan kata kunci
+                    <b>"{{ request('q') }}"</b>.
+                @elseif(request('kategori'))
+                    Tidak ada buku pada kategori yang dipilih.
+                @else
+                    Belum ada buku tersedia saat ini.
+                @endif
+            </p>
+
+            @if(request('q') || request('kategori'))
+            <a href="{{ route('daftarBuku') }}" class="btn btn-outline-light mt-3 px-4 rounded-pill">
+                Reset Pencarian
+            </a>
+            @endif
+
+        </div>
+    </div>
+@endforelse
+
 </div>

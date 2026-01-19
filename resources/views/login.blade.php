@@ -6,7 +6,8 @@
   <title>Login - Digital Library</title>
 
   <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- FontAwesome -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 
@@ -18,7 +19,7 @@
     }
 
     html, body {
-      height: 100%;
+  
       margin: 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background:
@@ -28,7 +29,7 @@
 
     /* ===== LAYOUT WRAPPER ===== */
     .auth-page-wrapper {
-      min-height: 100vh;
+ 
       display: flex;
       flex-direction: column;
     }
@@ -227,6 +228,38 @@
       background: rgba(248, 248, 248, 0.98);
     }
 
+    /* ================= POPUP ANIMATION ================= */
+@keyframes popupEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+    filter: blur(6px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.01);
+    filter: blur(0);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.auth-animate {
+  animation: popupEnter 0.9s cubic-bezier(.22,.9,.28,1) forwards;
+}
+
+/* Background fade */
+@keyframes fadeBg {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.auth-page-wrapper {
+  animation: fadeBg .6s ease forwards;
+}
+
+
 
      /* Toggle password */
     .toggle-password {
@@ -364,13 +397,13 @@
 </head>
 <body>
 
-<div class="auth-page-wrapper">
-  {{-- NAVBAR --}}
   @include('template.nav')
+  <div class="auth-page-wrapper">
+  {{-- NAVBAR --}}
 
   {{-- MAIN CONTENT --}}
   <main class="auth-main">
-    <div class="card-login-shell">
+    <div class="card-login-shell auth-animate">
       <div class="card-login-inner">
         <div class="row g-0">
           {{-- LEFT HERO (desktop saja) --}}
@@ -409,20 +442,6 @@
               </div>
 
               {{-- ALERT --}}
-              @if (Session::has('status'))
-                <div id="alert-status" class="alert-custom alert-error mb-3">
-                  <i class="fas fa-circle-exclamation me-1"></i>
-                  {{ Session::get('status') }}
-                </div>
-              @endif
-
-              @if (Session::has('status1'))
-                <div id="alert-status" class="alert-custom alert-success mb-3">
-                  <i class="fas fa-check-circle me-1"></i>
-                  {{ Session::get('status1') }}
-                </div>
-              @endif
-
               <form action="{{ route('postlogin') }}" method="POST" autocomplete="off">
                 @csrf
 
@@ -435,7 +454,7 @@
                     class="form-control"
                     placeholder="Masukkan username"
                     required
-                    autofocus>
+                    >
                 </div>
 
                 <div class="mb-2 position-relative">
@@ -480,7 +499,7 @@
 </div>
 @include('template.footer')
 <!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script>
   // Toggle password
   const togglePassword = document.querySelector('#togglePassword');

@@ -19,13 +19,43 @@
     }
 
     html, body {
-      height: 100%;
       margin: 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background:
         radial-gradient(circle at top left, #FFBEDC 0, #76153C 36%, #1B0710 100%);
       color: #FDF2F8;
     }
+
+        /* ================= POPUP ANIMATION ================= */
+@keyframes popupEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+    filter: blur(6px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.01);
+    filter: blur(0);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.auth-animate {
+  animation: popupEnter 0.9s cubic-bezier(.22,.9,.28,1) forwards;
+}
+
+/* Background fade */
+@keyframes fadeBg {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.auth-page-wrapper {
+  animation: fadeBg .6s ease forwards;
+}
 
     .auth-page-wrapper {
       min-height: 100vh;
@@ -369,7 +399,7 @@
   @include('template.nav')
 
   <main class="auth-main">
-    <div class="card-register-shell">
+    <div class="card-register-shell auth-animate">
       <div class="card-register-inner">
         <div class="row g-0">
           {{-- LEFT HERO (desktop) --}}
@@ -422,7 +452,7 @@
                     class="form-control"
                     placeholder="Masukkan NIM"
                     required
-                    autofocus>
+                    >
                 </div>
 
                 <div class="mb-2">
@@ -467,7 +497,7 @@
 
                 <button type="submit" class="btn-register-main mb-2">
                   <i class="fas fa-user-check"></i>
-                  <span>Buat Akun Perpustakaan</span>
+                  <span>Buat Akun</span>
                 </button>
 
                 <a href="{{ route('login') }}" class="btn-back-login mb-2">

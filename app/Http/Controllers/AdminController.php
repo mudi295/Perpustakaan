@@ -7,197 +7,236 @@ use App\Models\buku;
 use App\Models\User;
 use App\Models\peminjaman;
 use App\Models\kategori;
-use App\Models\riwayat;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class AdminController extends Controller
 {
-    public function dashboard(User $user, buku $buku, peminjaman $peminjaman) {
-        // Hitung jumlah buku
-    $jumlahBuku = buku::count();
+    /* ================= 1. DASHBOARD & STATISTIK ================= */
 
-    // Hitung peminjaman aktif (status: dipinjam)
-    $peminjamanAktif = peminjaman::where('status', 'dipinjam')->count();
-
-    // Hitung jumlah user
-    $jumlahUser = user::count();
-
-    // Hitung jumlah buku yang stoknya habis
-    $stokHabis = buku::where('stok', 0)->count();
-
-    return view('admin.dashboard', [
-        'jumlahBuku' => $jumlahBuku,
-        'peminjamanAktif' => $peminjamanAktif,
-        'jumlahUser' => $jumlahUser,
-        'stokHabis' => $stokHabis,
-    ]);
-    }
-
-    //MANAJEMEN BUKU
-    public function manajemenBuku(buku $buku) {
-        $kategori = kategori::all();
-        $bukus = buku::all();
-        return view('admin.manajemenBuku',compact('kategori','bukus'));
-    }
-
-    // Fungsi untuk menambah buku
-    public function tambahBuku(Request $request)
+    public function dashboard()
     {
-        // Validasi input
-        $validated = $request->validate([
-            'judul' => 'required|string|max:255',
-            'penulis' => 'required|string|max:255',
-            'tahun_terbit' => 'required|integer|digits:4', // Validasi tahun terbit 4 digit
-            'penerbit' => 'required|string|max:255',
-            'keterangan' => 'required|string|max:255',
-            'stok' => 'required|integer|min:1', // Stok harus lebih dari 0
-            'kategori' => 'required|exists:kategoris,id', // Pastikan kategori ada di tabel kategoris
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048' // Validasi foto
+        $data = [
+            'jumlahBuku'      => Buku::count(),
+            'peminjamanAktif' => Peminjaman::whereIn('status', ['Dipinjam', 'Menunggu_Pembayaran', 'Menunggu_Konfirmasi'])->count(),
+            'jumlahUser'      => User::count(),
+            'stokHabis'       => Buku::where('stok', 0)->count(),
+        ];
+
+        return view('admin.dashboard', $data);
+    }
+
+    public function statistik()
+    {
+        // Statistik Ringkas
+        $totalAktif    = Peminjaman::whereIn('status', ['Dipinjam', 'Menunggu_Pembayaran', 'Menunggu_Konfirmasi'])->count();
+        $totalRiwayat  = Peminjaman::count();
+        $totalDenda    = Peminjaman::where('denda_lunas', true)->sum('denda');
+
+        // Buku Terpopuler (Top 5)
+        $topBooks = Peminjaman::select('buku_id', DB::raw('count(*) as total'))
+            ->with('buku')
+            ->groupBy('buku_id')
+            ->orderByDesc('total')
+            ->limit(5)
+            ->get()
+            ->map(fn($item) => [
+                'judul' => $item->buku->judul ?? 'Buku Dihapus',
+                'total' => $item->total
+            ]);
+
+        $bukuTerpopuler = $topBooks->first()['judul'] ?? '-';
+
+        // Data List
+        $riwayat = Peminjaman::with(['user', 'buku'])->latest()->limit(10)->get();
+        $denda   = Peminjaman::with(['user', 'buku'])->where('denda', '>', 0)->where('denda_lunas', true)->latest()->limit(10)->get();
+
+        return view('admin.statistik', compact(
+            'totalAktif', 'totalRiwayat', 'totalDenda', 
+            'topBooks', 'bukuTerpopuler', 'riwayat', 'denda'
+        ));
+    }
+
+    /* ================= 2. MANAJEMEN USER ================= */
+
+    public function manajemenUser()
+    {
+        $users = User::orderBy('role')->orderBy('nama')->get();
+        return view('admin.manajemenUser', compact('users'));
+    }
+
+    public function tambahUser(Request $request)
+    {
+        $data = $request->validate([
+            'NIM'      => 'required|numeric|unique:users,NIM',
+            'nama'     => 'required|string|max:255',
+            'username' => 'required|string|max:100|unique:users,username',
+            'password' => 'required|min:6',
+            'role'     => 'required|in:admin,pengunjung',
         ]);
 
-        // Menyimpan data buku ke database
-        $buku = new Buku();
-        $buku->judul = $validated['judul'];
-        $buku->penulis = $validated['penulis'];
-        $buku->tahun_terbit = $validated['tahun_terbit'];
-        $buku->penerbit = $validated['penerbit'];
-        $buku->keterangan = $validated['keterangan'];
-        $buku->stok = $validated['stok'];
-        $buku->kategori_id = $validated['kategori'];
+        $data['password'] = Hash::make($request->password);
+        User::create($data);
 
-        // Cek apakah ada file foto
-        if ($request->hasFile('foto')) {
-            // Simpan foto ke storage/public
-            $fotoPath = $request->file('foto')->store('public/buku');
-            // Simpan path foto ke database
-            $buku->foto = str_replace('public', 'storage', $fotoPath);
-        }
-
-        // Simpan buku ke database
-        $buku->save();
-
-        // Redirect ke halaman manajemen buku dengan pesan sukses
-        return redirect()->route('admin.manajemenBuku')->with('status', 'Buku ' . $buku->judul . ' berhasil ditambahkan!');
+        return back()->with('success', '👤 User berhasil ditambahkan');
     }
 
+    public function updateUser(Request $request, User $user)
+    {
+        $data = $request->validate([
+            'NIM'      => 'required|numeric|unique:users,NIM,' . $user->id,
+            'nama'     => 'required|string|max:255',
+            'username' => 'required|string|max:100|unique:users,username,' . $user->id,
+            'role'     => 'required|in:admin,pengunjung',
+        ]);
 
+        $user->update($data);
+        return back()->with('success', '✏️ Data user berhasil diperbarui');
+    }
+
+    public function deleteUser(User $user)
+    {
+        if (auth()->id() === $user->id) {
+            return back()->with('error', '❌ Tidak bisa menghapus akun sendiri!');
+        }
+
+        $user->delete();
+        return back()->with('success', '🗑️ User berhasil dihapus');
+    }
+
+    /* ================= 3. MANAJEMEN BUKU ================= */
+
+    public function manajemenBuku()
+    {
+        $bukus = Buku::with('kategori')->get();
+        $kategori = Kategori::all();
+        return view('admin.manajemenBuku', compact('bukus', 'kategori'));
+    }
+
+    public function tambahBuku(Request $request)
+    {
+        $data = $request->validate([
+            'judul'        => 'required|string',
+            'penulis'      => 'required|string',
+            'penerbit'     => 'required|string',
+            'tahun_terbit' => 'required|digits:4',
+            'stok'         => 'required|integer|min:0',
+            'keterangan'   => 'required',
+            'kategori'     => 'required|exists:kategoris,id',
+            'foto'         => 'nullable|image|max:2048',
+        ]);
+
+        if ($request->hasFile('foto')) {
+            $data['foto'] = $request->file('foto')->store('images', 'public');
+        }
+
+        $data['kategori_id'] = $request->kategori;
+        Buku::create($data);
+
+        return back()->with('success', '📚 Buku berhasil ditambahkan');
+    }
 
     public function updateBuku(Request $request, Buku $buku)
-{
-    // Validasi data input
-    $validatedData = $request->validate([
-        'judul' => 'required|string|max:255',
-        'penulis' => 'required|string|max:255',
-        'tahun_terbit' => 'required|integer',
-        'penerbit' => 'required|string|max:255',
-        'stok' => 'required|integer',
-        'kategori' => 'required|exists:kategoris,id', // pastikan kategori ada
-        'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // validasi foto (optional)
-    ]);
-
-    // Update data buku
-    $buku->judul = $validatedData['judul'];
-    $buku->penulis = $validatedData['penulis'];
-    $buku->tahun_terbit = $validatedData['tahun_terbit'];
-    $buku->penerbit = $validatedData['penerbit'];
-    $buku->stok = $validatedData['stok'];
-    $buku->kategori_id = $validatedData['kategori'];
-
-    // Cek apakah ada foto baru yang diupload
-    if ($request->hasFile('foto')) {
-        // Hapus foto lama jika ada
-        if ($buku->foto && file_exists(public_path($buku->foto))) {
-            unlink(public_path($buku->foto));
-        }
-
-        // Simpan foto baru
-        $fotoPath = $request->file('foto')->store('images/buku', 'public');
-        $buku->foto = $fotoPath;
-    }
-
-    // Simpan perubahan
-    $buku->save();
-
-    return redirect()->route('admin.manajemenBuku')->with([
-    'status' => 'Buku '. $buku->judul . ' berhasil diperbarui!',
-]);
-
-}
-
-public function deleteBuku(buku $buku)
     {
-        // Cari buku berdasarkan ID
-        $buku = Buku::findOrFail($buku->id);
+        $data = $request->validate([
+            'judul'        => 'required|string',
+            'penulis'      => 'required|string',
+            'penerbit'     => 'required|string',
+            'tahun_terbit' => 'required|digits:4',
+            'stok'         => 'required|integer|min:0',
+            'keterangan'   => 'required',
+            'kategori'     => 'required|exists:kategoris,id',
+            'foto'         => 'nullable|image|max:2048',
+        ]);
 
-        // Hapus foto jika ada
-        if ($buku->foto) {
-            // Hapus file foto dari penyimpanan
-            $fotoPath = public_path('storage/' . $buku->foto);
-            if (file_exists($fotoPath)) {
-                unlink($fotoPath); // Hapus file foto
-            }
+        if ($request->hasFile('foto')) {
+            if ($buku->foto) Storage::disk('public')->delete($buku->foto);
+            $data['foto'] = $request->file('foto')->store('images', 'public');
         }
 
-        // Hapus buku dari database
-        $buku->delete();
+        $data['kategori_id'] = $request->kategori;
+        $buku->update($data);
 
-        // Redirect dengan status berhasil
-        return redirect()->route('admin.manajemenBuku')->with('status', 'Buku ' . $buku->judul . ' berhasil dihapus!');
+        return back()->with('success', '✏️ Buku berhasil diperbarui');
     }
 
+    public function deleteBuku(Buku $buku)
+    {
+        if ($buku->foto) Storage::disk('public')->delete($buku->foto);
+        $buku->delete();
+        return back()->with('success', '🗑️ Buku berhasil dihapus');
+    }
 
+    /* ================= 4. PROSES PEMINJAMAN & PENGEMBALIAN ================= */
 
     public function peminjaman()
     {
-        // Ambil semua peminjaman relevan untuk admin view
-        // biar tabel utama bisa menampilkan status apa pun
-        $peminjaman = Peminjaman::with(['user', 'buku'])
-            ->orderBy('created_at', 'desc')
+        // Mengambil peminjaman yang perlu tindakan admin (Konfirmasi Bayar / Konfirmasi Balik)
+        $peminjaman = peminjaman::with(['user', 'buku'])
+            ->whereIn('status', ['Menunggu_Pembayaran', 'Menunggu_Konfirmasi'])
+            ->latest()
             ->get();
 
         return view('admin.peminjaman', compact('peminjaman'));
     }
 
-    public function konfirmasiPengembalian($id)
+    public function konfirmasiPembayaran($id)
     {
-        // Cari peminjaman
-        $peminjaman = peminjaman::with('buku')->findOrFail($id);
+        $peminjaman = peminjaman::findOrFail($id);
 
-        // Hanya proses kalau status-nya Menunggu_Konfirmasi
-        if ($peminjaman->status !== 'Menunggu_Konfirmasi') {
-            return redirect()->route('admin.peminjaman')
-                ->with('status', 'Peminjaman ini tidak dalam status menunggu konfirmasi.');
+        if ($peminjaman->status !== 'Menunggu_Pembayaran') {
+            return back()->with('error', 'Status tidak valid untuk konfirmasi pembayaran.');
         }
 
-        // Set status & tanggal pengembalian
-        $peminjaman->status = 'Dikembalikan';
-        $peminjaman->tanggal_pengembalian = now();
-        $peminjaman->save();
+        $peminjaman->update([
+            'denda_lunas' => true,
+            'status'      => 'Menunggu_Konfirmasi'
+        ]);
 
-        // Kembalikan stok buku
-        $buku = $peminjaman->buku;
-        if ($buku) {
-            $buku->stok += 1;
-            $buku->save();
-        }
-
-        return redirect()->route('admin.peminjaman')->with('status', 'Buku berhasil dikonfirmasi pengembaliannya!');
+        return back()->with('success', '✅ Pembayaran denda berhasil dikonfirmasi.');
     }
 
-    public function riwayatPeminjaman()
+    public function konfirmasiPengembalian($id)
     {
-        // Peminjaman yang masih dipinjam
-        $peminjamanDipinjam = Peminjaman::where('status', 'Dipinjam')
-            ->with('user', 'buku')
-            ->get();
+        DB::beginTransaction();
+        try {
+            $peminjaman = peminjaman::with('buku')->findOrFail($id);
 
-        // Peminjaman yang sudah dikembalikan
-        $peminjamanDikembalikan = Peminjaman::where('status', 'Dikembalikan')
-            ->with('user', 'buku')
-            ->get();
+            // Validasi status & denda
+            if ($peminjaman->status !== 'Menunggu_Konfirmasi') {
+                return back()->with('error', 'Pengembalian belum diajukan oleh pengguna.');
+            }
 
-        return view('admin.riwayatPeminjaman', compact('peminjamanDipinjam', 'peminjamanDikembalikan'));
+            if ($peminjaman->denda > 0 && !$peminjaman->denda_lunas) {
+                return back()->with('error', 'Denda belum lunas, konfirmasi pembayaran dulu!');
+            }
+
+            // Update status peminjaman
+            $peminjaman->update([
+                'status' => 'Dikembalikan',
+                'tanggal_pengembalian' => now()
+            ]);
+
+            // Kembalikan stok buku
+            if ($peminjaman->buku) {
+                $peminjaman->buku->increment('stok');
+            }
+
+            DB::commit();
+            return redirect()->route('admin.peminjaman')->with('success', '📦 Pengembalian buku sukses dikonfirmasi.');
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
+        }
+    }
+
+    public function riwayatpeminjaman()
+    {
+        $peminjamanDipinjam = Peminjaman::with(['user', 'buku'])->where('status', 'Dipinjam')->get();
+        $peminjamanDikembalikan = Peminjaman::with(['user', 'buku'])->where('status', 'Dikembalikan')->get();
+
+        return view('admin.riwayatpeminjaman', compact('peminjamanDipinjam', 'peminjamanDikembalikan'));
     }
 }

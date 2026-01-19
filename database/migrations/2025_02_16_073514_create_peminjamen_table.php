@@ -36,13 +36,17 @@ class CreatePeminjamenTable extends Migration
 
             // Tanggal pengembalian real (saat admin konfirmasi pengembalian)
             $table->date('tanggal_pengembalian')->nullable(); // null kalau belum dikembalikan
+            $table->integer('hari_telat')->default(0);
+            $table->integer('denda')->default(0);
+            $table->boolean('denda_lunas')->default(false);
 
             // Status peminjaman
             $table->enum('status', [
                     'Menunggu_Konfirmasi',  // user sudah klik "kembalikan buku", nunggu admin
                     'Dipinjam',             // buku masih di user
                     'Dikembalikan',         // admin sudah konfirmasi pengembalian
-                    'Ditolak'               // kalau suatu saat kamu mau fitur tolak pengajuan
+                    'Ditolak',               // kalau suatu saat kamu mau fitur tolak pengajuan
+                    'Menunggu_Pembayaran'
                 ])->default('Dipinjam');
 
             $table->timestamps();

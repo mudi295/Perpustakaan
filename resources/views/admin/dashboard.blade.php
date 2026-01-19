@@ -234,15 +234,6 @@
       </div>
     </div>
 
-    {{-- ALERT (opsional, kalau mau tampilkan status) --}}
-    @if (Session::has('status'))
-      <div class="mb-3">
-        <div id="alert-status" class="alert alert-success text-center mb-0"
-             style="border-radius: 999px; padding: 8px 14px;">
-          {{ Session::get('status') }}
-        </div>
-      </div>
-    @endif
 
     {{-- SUMMARY CARDS --}}
     <div class="row g-3 summary-row">

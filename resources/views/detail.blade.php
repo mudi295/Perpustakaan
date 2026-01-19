@@ -180,7 +180,7 @@
     }
 
     .form-control::placeholder {
-      color: rgba(255,255,255,0.6);
+      color: rgba(255, 255, 255, 0.6);
     }
 
     .form-control:focus {
@@ -377,7 +377,7 @@
                   <label class="mb-1 label-durasi"><b>Durasi Peminjaman (hari)</b></label>
                   <input
                     type="number"
-                    class="form-control"
+                    class="form-control text-light"
                     name="durasi"
                     placeholder="Contoh: 7"
                     required

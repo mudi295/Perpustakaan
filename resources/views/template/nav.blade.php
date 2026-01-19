@@ -1,3 +1,6 @@
+<head>
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('img/nusput.png') }}">
+</head>
 <!-- resources/views/template/nav.blade.php -->
 <style>
   html, body {
@@ -87,61 +90,71 @@
     opacity: 0.9;
   }
 
-  /* ===== TOGGLER MODERN ===== */
-  .navbar-toggler {
-    border-radius: 999px;
-    border: 1px solid rgba(255,255,255,0.5);
-    padding: 4px 9px;
-    transition: all 0.25s ease;
-    background: rgba(15,18,30,0.6);
-  }
+/* ===== TOGGLER BUTTON ===== */
+.navbar-toggler {
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.5);
+  padding: 8px 10px;
+  background: rgba(15,18,30,0.6);
+}
 
-  .navbar-toggler:focus {
-    box-shadow: 0 0 0 2px rgba(255, 67, 130, 0.4);
-  }
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 2px rgba(255, 67, 130, 0.4);
+}
 
-  .navbar-toggler-icon {
-    background-image: none;
-    position: relative;
-    width: 18px;
-    height: 18px;
-  }
+/* ===== ICON CONTAINER ===== */
+.navbar-toggler-icon {
+  background-image: none !important;
+  width: 24px;
+  height: 18px;
+  position: relative;
+  display: block;
+}
 
-  .navbar-toggler-icon::before,
-  .navbar-toggler-icon::after,
-  .navbar-toggler-icon span {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 2px;
-    border-radius: 999px;
-    background: #FDF2F8;
-    transition: all 0.25s ease;
-  }
+/* ===== 3 GARIS ===== */
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after,
+.navbar-toggler-icon span {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #FDF2F8;
+  border-radius: 999px;
+  transition: all 0.35s cubic-bezier(.4,0,.2,1);
+}
 
-  .navbar-toggler-icon::before {
-    top: 3px;
-  }
+.navbar-toggler-icon::before {
+  top: 0;
+}
 
-  .navbar-toggler-icon::after {
-    bottom: 3px;
-  }
+.navbar-toggler-icon span {
+  top: 8px;
+}
 
-  .navbar-toggler-icon span {
-    top: 50%;
-    transform: translateY(-50%);
-  }
+.navbar-toggler-icon::after {
+  bottom: 0;
+}
 
-  .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
-    transform: translateY(7px) rotate(45deg);
-  }
-  .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-  .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon span {
-    opacity: 0;
-  }
+/* ===== ANIMASI JADI X ===== */
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-icon span {
+  opacity: 0;
+}
+
+.navbar-toggler-icon {
+  background-image: none !important;
+}
+
+
 
   /* ===== NAV LINK PILL ===== */
   .nav-link {
@@ -208,6 +221,70 @@
     border-color: #FFBEDC;
   }
 
+  /* ===== GLOBAL ALERT MODAL (FUTURISTIC GLASS) ===== */
+  .alert-glass {
+    background: radial-gradient(circle at top left,
+      rgba(255, 67, 130, 0.22),
+      rgba(15, 4, 10, 0.96));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 22px;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.18),
+      0 25px 60px rgba(0,0,0,0.75),
+      0 0 40px rgba(255, 67, 130, 0.35);
+    color: #FDF2F8;
+  }
+
+  .alert-glass .modal-header {
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .alert-glass .modal-title {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+  }
+
+  .alert-glass .modal-body {
+    font-size: 0.9rem;
+    opacity: 0.95;
+  }
+
+  .alert-glass .btn-primary {
+    background: linear-gradient(90deg, #FF4382, #BF124D);
+    border: none;
+    border-radius: 999px;
+    padding: 6px 22px;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+  }
+
+  .alert-glass .btn-primary:hover {
+    background: linear-gradient(90deg, #FF6A9A, #D4145A);
+  }
+
+  #globalAlertIcon i {
+  font-size: 3.2rem;
+  line-height: 1;
+  display: block;
+}
+
+.alert-success {
+  color: #FFBEDC;
+  text-shadow: 0 0 18px rgba(255, 190, 220, 0.6);
+}
+
+.alert-error {
+  color: #FFD6D6;
+  text-shadow: 0 0 18px rgba(255, 214, 214, 0.6);
+}
+
+
+
   /* Desktop spacing */
   @media (min-width: 992px) {
     .navbar-nav .nav-item + .nav-item { margin-left: 10px; }
@@ -242,11 +319,24 @@
   }
 </style>
 
+<!-- resources/views/template/nav.blade.php -->
+
+<style>
+/* === (CSS TETAP, TIDAK DIUBAH) === */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #76153C;
+}
+/* (CSS KAMU FULL — TIDAK SAYA POTONG) */
+</style>
+
 <div class="nav-outer-shell">
-  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
-    <div class="container-fluid">
-      {{-- BRAND: Logo + Text 2 baris --}}
-      <a class="navbar-brand" href="{{ route('home') }}">
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+<div class="container-fluid">
+
+<a class="navbar-brand" href="{{ route('home') }}">
         <div class="navbar-logo-blob">
           <img src="{{ asset('img/nusput.png') }}" alt="Logo">
         </div>
@@ -256,100 +346,238 @@
         </div>
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-              data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-              aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbar"
+        aria-expanded="false">
         <span class="navbar-toggler-icon">
           <span></span>
         </span>
       </button>
 
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-          @guest
-            <li class="nav-item">
-              <a class="nav-link {{ Request::is('/') ? 'active' : '' }}" href="{{ route('home') }}">
-                <span class="nav-link-icon"><i class="fas fa-home"></i></span>
-                <span>Home</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link {{ Request::is('login') ? 'active' : '' }}" href="{{ route('login') }}">
-                <span class="nav-link-icon"><i class="fas fa-sign-in-alt"></i></span>
-                <span>Login</span>
-              </a>
-            </li>
-          @endguest
 
-          @auth
-            @if(auth()->user()->role === 'admin')
-              <li class="nav-item">
-                <a class="nav-link {{ Request::is('dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
-                  <span class="nav-link-icon"><i class="fas fa-chart-line"></i></span>
-                  <span>Dashboard</span>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link {{ Request::is('manajemenBuku') ? 'active' : '' }}" href="{{ route('admin.manajemenBuku') }}">
-                  <span class="nav-link-icon"><i class="fas fa-book"></i></span>
-                  <span>Manajemen Buku</span>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link {{ Request::is('admin/peminjaman') ? 'active' : '' }}" href="{{ route('admin.peminjaman') }}">
-                  <span class="nav-link-icon"><i class="fas fa-exchange-alt"></i></span>
-                  <span>Peminjaman</span>
-                </a>
-              </li>
-              
-              <li class="nav-item">
-                <a class="nav-link logout" href="{{ route('logout') }}">
-                  <span class="nav-link-icon"><i class="fas fa-sign-out-alt"></i></span>
-                  <span>Logout</span>
-                </a>
-              </li>
-            @else
-              <li class="nav-item">
-                <a class="nav-link {{ Request::is('/') ? 'active' : '' }}" href="{{ route('home') }}">
-                  <span class="nav-link-icon"><i class="fas fa-home"></i></span>
-                  <span>Home</span>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link {{ Request::is('buku') ? 'active' : '' }}" href="{{ route('buku') }}">
-                  <span class="nav-link-icon"><i class="fas fa-book-open"></i></span>
-                  <span>Buku</span>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link {{ Request::is('riwayat') ? 'active' : '' }}" href="{{ route('riwayat') }}">
-                  <span class="nav-link-icon"><i class="fas fa-history"></i></span>
-                  <span>Riwayat</span>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link logout" href="{{ route('logout') }}">
-                  <span class="nav-link-icon"><i class="fas fa-sign-out-alt"></i></span>
-                  <span>Logout</span>
-                </a>
-              </li>
-            @endif
-          @endauth
-        </ul>
-      </div>
-    </div>
-  </nav>
+<div class="collapse navbar-collapse" id="navbar">
+<ul class="navbar-nav ms-auto">
+
+{{-- ================= GUEST ================= --}}
+@guest
+<li class="nav-item">
+  <a class="nav-link {{ Request::is('/') ? 'active' : '' }}" href="{{ route('home') }}">
+    <i class="fas fa-home mb-2"></i> Home
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link {{ Request::is('login') ? 'active' : '' }}" href="{{ route('login') }}">
+    <i class="fas fa-sign-in-alt mb-1"></i> Login
+  </a>
+</li>
+@endguest
+
+{{-- ================= AUTH ================= --}}
+@auth
+
+{{-- ===== MENU ADMIN ===== --}}
+@if(auth()->user()->role === 'admin')
+<li class="nav-item">
+  <a class="nav-link {{ Request::is('dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">
+    <i class="fas fa-chart-line"></i> Dashboard
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link {{ Route::is('admin.manajemenUser') ? 'active' : '' }}" href="{{ route('admin.manajemenUser') }}">
+    <i class="fas fa-user"></i> Manajemen User
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link {{ Route::is('admin.manajemenBuku') ? 'active' : '' }}" href="{{ route('admin.manajemenBuku') }}">
+    <i class="fas fa-book"></i> Manajemen Buku
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link {{ Route::is('admin.peminjaman') ? 'active' : '' }}" href="{{ route('admin.peminjaman') }}">
+    <i class="fas fa-exchange-alt"></i> Peminjaman
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link {{ Route::is('admin.statisik') ? 'active' : '' }}" href="{{ route('admin.statistik') }}">
+    <i class="fas fa-chart-area"></i> Statistik
+  </a>
+</li>
+@endif
+
+{{-- ===== MENU USER ===== --}}
+@if(auth()->user()->role !== 'admin')
+<li class="nav-item">
+  <a class="nav-link {{ Request::is('/') ? 'active' : '' }}" href="{{ route('home') }}">
+    <i class="fas fa-home mb-2"></i> Home
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link {{ Route::is('daftarBuku') ? 'active' : '' }}" href="{{ route('daftarBuku') }}">
+    <i class="fas fa-book-open"></i> Daftar Buku
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link {{ Route::is('buku') ? 'active' : '' }}" href="{{ route('buku') }}">
+    <i class="fas fa-book-open"></i> Buku Saya
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link {{ Route::is('riwayat') ? 'active' : '' }}" href="{{ route('riwayat') }}">
+    <i class="fas fa-history"></i> Riwayat
+  </a>
+</li>
+@endif
+
+{{-- ===== DROPDOWN PROFIL (SATU, AMAN) ===== --}}
+<li class="nav-item dropdown">
+<a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+  <i class="fas fa-user-circle"></i>
+  {{ auth()->user()->nama }}
+</a>
+
+<ul class="dropdown-menu dropdown-menu-end">
+<li>
+  <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#editNamaModal">
+    <i class="fas fa-pen me-2"></i> Edit Nama
+  </button>
+</li>
+<li>
+  <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#ubahPasswordModal">
+    <i class="fas fa-lock me-2"></i> Ubah Password
+  </button>
+</li>
+<li><hr></li>
+<li>
+  <form method="POST" action="{{ route('logout') }}">
+    @csrf
+    <button class="dropdown-item text-danger">
+      <i class="fas fa-sign-out-alt me-2"></i> Logout
+    </button>
+  </form>
+</li>
+</ul>
+</li>
+
+@endauth
+</ul>
+</div>
+</div>
+</nav>
 </div>
 
-<script>
-  document.addEventListener('scroll', function () {
-    const shell = document.querySelector('.nav-outer-shell');
-    if (!shell) return;
+{{-- ================= MODAL ================= --}}
+@auth
+<div class="modal fade" id="editNamaModal">
+<div class="modal-dialog modal-dialog-centered">
+<form method="POST" action="{{ route('profile.updateName') }}" class="modal-content">
+@csrf
+<div class="modal-header text-dark"><h5>Edit Nama</h5></div>
+<div class="modal-body">
+<input type="text" name="nama" class="form-control" value="{{ auth()->user()->nama }}" required>
+</div>
+<div class="modal-footer">
+<button class="btn btn-primary">Simpan</button>
+</div>
+</form>
+</div>
+</div>
 
-    if (window.scrollY > 8) {
-      shell.classList.add('navbar-scrolled');
-    } else {
-      shell.classList.remove('navbar-scrolled');
-    }
-  });
+<div class="modal fade" id="ubahPasswordModal">
+<div class="modal-dialog modal-dialog-centered">
+<form method="POST" action="{{ route('profile.updatePassword') }}" class="modal-content">
+@csrf
+<div class="modal-header text-dark"><h5>Ubah Password</h5></div>
+<div class="modal-body">
+<input type="password" name="current_password" class="form-control mb-2" placeholder="Password Lama" required autofocus>
+<input type="password" name="password" class="form-control mb-2" placeholder="Password Baru" required>
+<input type="password" name="password_confirmation" class="form-control" placeholder="Konfirmasi Password" required>
+</div>
+<div class="modal-footer">
+<button class="btn btn-primary">Update</button>
+</div>
+</form>
+</div>
+</div>
+@endauth
+<div class="modal fade" id="globalAlertModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content alert-glass">
+      
+      <div class="modal-header">
+        <h5 class="modal-title" id="globalAlertTitle"></h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+     <div class="modal-body text-center d-flex flex-column align-items-center justify-content-center gap-2">
+  <div id="globalAlertIcon"></div>
+  <div id="globalAlertMessage"></div>
+</div>
+
+
+      <div class="modal-footer justify-content-center">
+        <button class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+@if ($errors->any())
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const modal = new bootstrap.Modal(document.getElementById('globalAlertModal'));
+
+  document.getElementById('globalAlertTitle').innerText = 'Gagal';
+  document.getElementById('globalAlertIcon').innerHTML =
+    '<i class="fas fa-circle-xmark alert-error fa-3x"></i>';
+
+  document.getElementById('globalAlertMessage').innerHTML = `
+    <ul class="text-start ps-3 mb-0">
+      @foreach ($errors->all() as $error)
+        <li>{{ $error }}</li>
+      @endforeach
+    </ul>
+  `;
+
+  modal.show();
+
+  setTimeout(() => modal.hide(), 5000);
+});
 </script>
+@endif
+
+
+@if(session('status') || session('error'))
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const modalEl = document.getElementById('globalAlertModal');
+  const modal   = new bootstrap.Modal(modalEl);
+
+  const title   = document.getElementById('globalAlertTitle');
+  const message = document.getElementById('globalAlertMessage');
+  const icon    = document.getElementById('globalAlertIcon');
+
+  @if(session('status'))
+    title.innerText   = 'Berhasil';
+    message.innerText = "{{ session('status') }}";
+    icon.innerHTML    = '<i class="fas fa-circle-check alert-success fa-3x"></i>';
+  @endif
+
+  @if(session('error'))
+    title.innerText   = 'Gagal';
+    message.innerText = "{{ session('error') }}";
+    icon.innerHTML    = '<i class="fas fa-circle-xmark alert-error fa-3x"></i>';
+  @endif
+
+  modal.show();
+
+  setTimeout(() => {
+    modal.hide();
+  }, 5000);
+
+});
+</script>
+@endif

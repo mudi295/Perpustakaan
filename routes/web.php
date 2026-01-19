@@ -4,8 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Models\User;
 use App\Models\buku;
 use App\Models\peminjaman;
+use App\Models\kategori;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\bukuController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,6 +21,7 @@ use App\Http\Controllers\bukuController;
 */
 
 Route::get('/', 'bukuController@home')->name('home');
+Route::get('/daftarBuku', 'bukuController@daftarBuku')->name('daftarBuku');
 Route::get('/detail/{buku}', 'bukuController@detail')->name('detail');
 
 
@@ -28,9 +31,15 @@ Route::get('/register', 'UserController@register')->name('register');
 Route::post('/postreg', 'UserController@postreg')->name('postreg');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/logout', 'UserController@logout')->name('logout');
+    Route::post('/logout', 'UserController@logout')->name('logout');
 
-    Route::get('/buku', 'bukuController@buku')->name('buku');
+    Route::post('/profile/update-name', [UserController::class, 'updateName'])
+        ->name('profile.updateName');
+
+    Route::post('/profile/update-password', [UserController::class, 'updatePassword'])
+        ->name('profile.updatePassword');
+
+    Route::get('/buku', [App\Http\Controllers\bukuController::class, 'buku'])->name('buku');
     Route::post('/pinjam/{buku}', 'bukuController@pinjam')->name('pinjam');
     Route::get('/riwayat', 'bukuController@riwayat')->name('riwayat');
 
@@ -39,9 +48,18 @@ Route::middleware('auth')->group(function () {
 
 
     Route::get('/dashboard', 'AdminController@dashboard')->name('admin.dashboard');
+    Route::get('/statistik', 'AdminController@statistik')->name('admin.statistik');
 
     Route::get('/riwayatPeminjaman', 'AdminController@riwayatPeminjaman')->name('admin.riwayatPeminjaman');
-    
+
+    //MANAJEMEN USER
+    Route::get('/manajemenUser', [AdminController::class, 'manajemenUser'])
+    ->name('admin.manajemenUser');
+
+    Route::post('/tambahUser', [AdminController::class,'tambahUser'])->name('admin.tambahUser');
+Route::post('/updateUser/{user}', [AdminController::class,'updateUser'])->name('admin.updateUser');
+Route::delete('/deleteUser/{user}', [AdminController::class,'deleteUser'])->name('admin.deleteUser');
+
     
     //MANAJEMEN BUKU
     Route::get('/manajemenBuku', 'AdminController@manajemenBuku')->name('admin.manajemenBuku');
@@ -52,7 +70,13 @@ Route::middleware('auth')->group(function () {
 
     //KONFIRMASI PEMINJAMAN
     Route::get('/admin/peminjaman', [AdminController::class, 'peminjaman'])->name('admin.peminjaman');
-    Route::post('/admin/peminjaman/{id}/kembalikan', [AdminController::class, 'konfirmasiPengembalian'])->name('admin.konfirmasi');
+    // routes/web.php
+Route::post('/admin/peminjaman/{id}/konfirmasi-pengembalian',
+    [AdminController::class, 'konfirmasiPengembalian']
+)->name('admin.konfirmasiPengembalian');
+    Route::post('/admin/pembayaran/{id}', [AdminController::class, 'konfirmasiPembayaran'])
+    ->name('admin.konfirmasiPembayaran');
+
 
 
 });

@@ -1,641 +1,422 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manajemen Buku - Admin</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manajemen Buku - Admin</title>
 
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 
-  <style>
-    :root {
-      --primary: #BF124D;
-      --primary-dark: #5A0E24;
-      --bg-body: #0B0710;
-    }
+<style>
+body{
+  background:radial-gradient(circle at top,#FFBEDC 0,#76153C 40%,#05030A 100%);
+  color:#E5E7EB;
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+.page-wrapper{padding:90px 0 40px}
+.card-dark{
+  background:rgba(15,23,42,.95);
+  border-radius:18px;
+  border:1px solid rgba(148,163,184,.3);
+  box-shadow:0 18px 40px rgba(0,0,0,.8);
+}
+.page-title{
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#F9A8D4;
+  font-weight:700;
+}
+.search-input{
+  background:rgba(15,23,42,.9);
+  border:1px solid rgba(148,163,184,.4);
+  color:#fff;
+  border-radius:12px;
+}
+thead th{
+  font-size:.75rem;
+  text-transform:uppercase;
+  color:#9CA3AF;
+}
+tbody tr:hover{background:rgba(191,18,77,.12)}
+.book-thumb{
+  width:45px;height:65px;
+  object-fit:cover;
+  border-radius:6px;
+  cursor:pointer;
+}
+/* ===============================
+   MOBILE RESPONSIVE FIX (AMAN)
+   =============================== */
+@media (max-width: 576px){
 
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at top, #FFBEDC 0, #76153C 40%, #05030A 100%);
-      color: #E5E7EB;
-    }
+  /* SAFE AREA */
+  .page-wrapper{
+    padding:80px 14px 30px;
+  }
 
-    .page-wrapper {
-      padding-top: 90px;
-      padding-bottom: 40px;
-    }
+  /* HEADER STACK */
+  .page-title{
+    font-size:0.9rem;
+  }
 
-    /* HEADER */
-    .page-header {
-      margin-bottom: 20px;
-      padding: 14px 18px;
-      border-radius: 20px;
-      background: radial-gradient(circle at top left,
-                  rgba(248, 113, 181, 0.18),
-                  rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(248, 113, 181, 0.28);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+  .card-dark.d-flex{
+    flex-direction:column;
+    align-items:flex-start !important;
+    gap:10px;
+  }
 
-    .page-header-title h1 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-      color: #F9A8D4;
-    }
+  .card-dark .btn{
+    width:100%;
+    text-align:center;
+  }
 
-    .page-header-title p {
-      margin: 0;
-      font-size: 0.86rem;
-      color: #D1D5DB;
-    }
+  /* SEARCH */
+  .search-input{
+    font-size:0.85rem;
+  }
 
-    .page-header-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(248, 250, 252, 0.38);
-      background: rgba(15, 23, 42, 0.9);
-      font-size: 0.8rem;
-      color: #E5E7EB;
-    }
+  /* TABLE */
+  .table-responsive{
+    border-radius:14px;
+    overflow-x:auto;
+  }
 
-    .page-header-pill i {
-      color: #FBBF24;
-    }
+  table th, table td{
+    white-space:nowrap;
+    font-size:0.75rem;
+    padding:8px;
+  }
 
-    /* ALERT */
-    #alert-status {
-      border-radius: 999px;
-      border: 1px solid rgba(34,197,94,0.5);
-      background: rgba(22,163,74,0.14);
-      color: #BBF7D0;
-      font-size: 0.85rem;
-    }
+  /* THUMBNAIL */
+  .book-thumb{
+    width:38px;
+    height:55px;
+  }
 
-    /* BUTTON TAMBAH */
-    .btn-add {
-      background: linear-gradient(90deg, #5A0E24, #BF124D);
-      color: #fff;
-      font-weight: 600;
-      border-radius: 999px;
-      padding: 8px 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: none;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-      transition: 0.25s ease;
-    }
+  /* AKSI BUTTON */
+  td.text-center{
+    display:flex;
+    gap:6px;
+    justify-content:center;
+  }
 
-    .btn-add:hover {
-      background: linear-gradient(90deg, #BF124D, #5A0E24);
-      transform: translateY(-2px);
-      box-shadow: 0 16px 32px rgba(0,0,0,0.7);
-      color: #fff;
-    }
+  td.text-center .btn{
+    padding:4px 8px;
+  }
 
-    /* TABLE WRAPPER */
-    .table-wrapper {
-      border-radius: 18px;
-      overflow: hidden;
-      background: radial-gradient(circle at top,
-                  rgba(15,23,42,0.98),
-                  rgba(3,7,18,1));
-      border: 1px solid rgba(148, 163, 184, 0.4);
-      box-shadow:
-        0 18px 45px rgba(0,0,0,0.85),
-        0 0 0 1px rgba(15,23,42, 0.9);
-    }
+  /* MODAL */
+  .modal-dialog{
+    margin:12px;
+  }
 
-    /* TABLE */
-    table {
-      margin-bottom: 0;
-      color: #E5E7EB;
-    }
+  .modal-body label{
+    font-size:0.8rem;
+  }
 
-    thead {
-      background: linear-gradient(90deg, #5A0E24, #BF124D);
-    }
+  .modal-body input,
+  .modal-body select{
+    font-size:0.85rem;
+  }
 
-    thead th {
-      border-bottom: 1px solid rgba(249,250,251,0.25);
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      white-space: nowrap;
-    }
+}
 
-    tbody tr:nth-child(even) {
-      background-color: rgba(255, 255, 255, 0.8);
-    }
 
-    tbody tr:nth-child(odd) {
-      background-color: rgba(255, 255, 255, 0.95);
-    }
-
-    tbody tr:hover {
-      background: linear-gradient(90deg, #BF124D, #5A0E24);
-      color: #fff;
-    }
-
-    td, th {
-      vertical-align: middle;
-    }
-
-    /* THUMBNAIL */
-    .book-thumb {
-      width: 60px;
-      height: 80px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid rgba(148,163,184,0.7);
-      background-color: #111827;
-    }
-
-    /* ACTION BUTTONS */
-    .btn-action {
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 0.8rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-edit {
-      background: rgba(59,130,246,0.15);
-      border: 1px solid rgba(59,130,246,0.7);
-      color: #002e66;
-    }
-
-    .btn-edit:hover {
-      background: rgba(59,130,246,0.25);
-      color: #EFF6FF;
-    }
-
-    .btn-delete {
-      background: rgba(248,113,113,0.14);
-      border: 1px solid rgba(239,68,68,0.7);
-      color: #970000;
-    }
-
-    .btn-delete:hover {
-      background: rgba(248,113,113,0.25);
-      color: #FEE2E2;
-    }
-
-    /* MODAL */
-    .modal-content {
-      border-radius: 16px;
-      background: radial-gradient(circle at top,
-                  rgba(15,23,42,0.98),
-                  rgba(3,7,18,1));
-      color: #E5E7EB;
-      border: 1px solid rgba(148,163,184,0.6);
-    }
-
-    .modal-header {
-      border-top-left-radius: 16px;
-      border-top-right-radius: 16px;
-      background: linear-gradient(90deg, #5A0E24, #BF124D);
-      color: #fff;
-    }
-
-    .form-label {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #9CA3AF;
-    }
-
-    .form-control,
-    .form-select {
-      background: rgba(17,24,39,0.9);
-      border-radius: 10px;
-      border: 1px solid rgba(148,163,184,0.8);
-      color: #F9FAFB;
-      font-size: 0.9rem;
-    }
-
-    .form-control:focus,
-    .form-select:focus {
-      outline: none;
-      box-shadow:
-        0 0 0 1px rgba(248,113,181,0.6),
-        0 0 0 6px rgba(248,113,181,0.24);
-      border-color: #F472B6;
-      background: rgba(255, 255, 255, 0.98);
-    }
-
-    .btn-modal-primary {
-      border-radius: 999px;
-      background: linear-gradient(90deg, #F97316, #EC4899);
-      border: none;
-      color: #fff;
-      font-weight: 600;
-      padding: 8px 18px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.7);
-    }
-
-    .btn-modal-primary:hover {
-      filter: brightness(1.05);
-    }
-
-    @media (max-width: 991.98px) {
-      .page-wrapper {
-        padding-top: 80px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .btn-add {
-        width: 100%;
-        justify-content: center;
-      }
-
-      thead th {
-        font-size: 0.75rem;
-      }
-
-      tbody td {
-        font-size: 0.84rem;
-      }
-
-      .book-thumb {
-        width: 40px;
-        height: 60px;
-      }
-    }
-
-    @media (max-width: 576px) {
-      .page-wrapper {
-        padding-left: 8px;
-        padding-right: 8px;
-      }
-    }
-  </style>
+</style>
 </head>
+
 <body>
+@include('template.nav')
 
-  @include('template.nav')
-
-  <div class="container page-wrapper">
-
-    {{-- HEADER --}}
-    <div class="page-header">
-      <div class="page-header-title">
-        <h1>Manajemen Buku</h1>
-        <p>Kelola koleksi buku pada perpustakaan digital.</p>
-      </div>
-      <div class="page-header-pill">
-        <i class="fas fa-layer-group"></i>
-        <span>Total Buku: <strong>{{ $bukus->count() }}</strong></span>
-      </div>
-    </div>
-
-    {{-- ALERT --}}
-    @if (Session::has('status'))
-      <div id="alert-status" class="alert text-center mb-3">
-        {{ Session::get('status') }}
-      </div>
-    @endif
-
-    {{-- BUTTON TAMBAH --}}
-    <div class="d-flex justify-content-end mb-3">
-      <button class="btn btn-add" data-bs-toggle="modal" data-bs-target="#addBookModal">
-        <i class="fas fa-plus"></i>
-        <span>Tambah Buku</span>
-      </button>
-    </div>
-
-    {{-- TABEL BUKU --}}
-    <div class="table-wrapper">
-      <div class="table-responsive">
-        <table class="table align-middle mb-0">
-          <thead>
-            <tr>
-              <th class="text-light">No</th>
-              <th class="text-light">Foto</th>
-              <th class="text-light">Judul</th>
-              <th class="text-light">Penulis</th>
-              <th class="text-light">Tahun</th>
-              <th class="text-light">Penerbit</th>
-              <th class="text-light">Stok</th>
-              <th class="text-light">Kategori</th>
-              <th class="text-center text-light">Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            @forelse($bukus as $b)
-              <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>
-                  @if($b->foto)
-                    <img src="{{ asset($b->foto) }}" alt="Foto Buku" class="book-thumb">
-                  @else
-                    <span class="text-muted fst-italic">Tidak ada</span>
-                  @endif
-                </td>
-                <td>{{ $b->judul }}</td>
-                <td>{{ $b->penulis }}</td>
-                <td>{{ $b->tahun_terbit }}</td>
-                <td>{{ $b->penerbit }}</td>
-                <td>{{ $b->stok }}</td>
-                <td>{{ $b->kategori->nama ?? '-' }}</td>
-                <td class="text-center">
-                  {{-- EDIT --}}
-                  <button
-                    class="btn btn-action btn-edit me-1"
-                    data-bs-toggle="modal"
-                    data-bs-target="#editBookModal"
-                    data-bs-id="{{ $b->id }}"
-                    data-bs-judul="{{ $b->judul }}"
-                    data-bs-penulis="{{ $b->penulis }}"
-                    data-bs-tahun="{{ $b->tahun_terbit }}"
-                    data-bs-penerbit="{{ $b->penerbit }}"
-                    data-bs-stok="{{ $b->stok }}"
-                    data-bs-kategori="{{ $b->kategori_id }}"
-                  >
-                    <i class="fas fa-pen"></i>
-                  </button>
-
-                  {{-- DELETE --}}
-                  <form action="{{ route('deleteBuku', $b->id) }}"
-                        method="POST"
-                        class="d-inline">
-                    @csrf
-                    @method('DELETE')
-                    <button
-  type="button"
-  class="btn btn-action btn-delete"
-  data-bs-toggle="modal"
-  data-bs-target="#confirmDeleteModal"
-  data-bs-id="{{ $b->id }}"
-  data-bs-judul="{{ $b->judul }}"
->
-  <i class="fas fa-trash"></i>
-</button>
-
-                  </form>
-                </td>
-              </tr>
-            @empty
-              <tr>
-                <td colspan="9" class="text-center text-muted py-4">
-                  Belum ada data buku.
-                </td>
-              </tr>
-            @endforelse
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    {{-- MODAL TAMBAH BUKU --}}
-    <div class="modal fade" id="addBookModal" tabindex="-1" aria-labelledby="addBookModalLabel" aria-hidden="true">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="addBookModalLabel">Tambah Buku</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <form action="{{ route('tambahBuku') }}" method="POST" enctype="multipart/form-data">
-              @csrf
-              <div class="mb-3">
-                <label for="judul" class="form-label">Judul Buku</label>
-                <input type="text" class="form-control" id="judul" name="judul" required>
-              </div>
-              <div class="mb-3">
-                <label for="penulis" class="form-label">Penulis</label>
-                <input type="text" class="form-control" id="penulis" name="penulis" required>
-              </div>
-              <div class="mb-3">
-                <label for="tahun_terbit" class="form-label">Tahun Terbit</label>
-                <input type="number" class="form-control" id="tahun_terbit" name="tahun_terbit" required>
-              </div>
-              <div class="mb-3">
-                <label for="penerbit" class="form-label">Penerbit</label>
-                <input type="text" class="form-control" id="penerbit" name="penerbit" required>
-              </div>
-              <div class="mb-3">
-                <label for="keterangan" class="form-label">Keterangan</label>
-                <input type="text" class="form-control" id="keterangan" name="keterangan" required>
-              </div>
-              <div class="mb-3">
-                <label for="stok" class="form-label">Stok</label>
-                <input type="number" class="form-control" id="stok" name="stok" required>
-              </div>
-              <div class="mb-3">
-                <label for="kategori" class="form-label">Kategori</label>
-                <select class="form-select" id="kategori" name="kategori" required>
-                  @foreach ($kategori as $k)
-                    <option value="{{ $k->id }}">{{ $k->nama }}</option>
-                  @endforeach
-                </select>
-              </div>
-              <div class="mb-3">
-                <label for="foto" class="form-label">Foto Buku</label>
-                <input type="file" class="form-control" id="foto" name="foto">
-              </div>
-              <button type="submit" class="btn btn-modal-primary">
-                Simpan Buku
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    {{-- MODAL EDIT BUKU (GLOBAL) --}}
-    <div class="modal fade" id="editBookModal" tabindex="-1" aria-labelledby="editBookModalLabel" aria-hidden="true">
-      <div class="modal-dialog">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="editBookModalLabel">Edit Buku</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body">
-            <form id="editBookForm" method="POST" enctype="multipart/form-data">
-              @csrf
-              <div class="mb-3">
-                <label for="editJudul" class="form-label">Judul Buku</label>
-                <input type="text" class="form-control" id="editJudul" name="judul" required>
-              </div>
-              <div class="mb-3">
-                <label for="editPenulis" class="form-label">Penulis</label>
-                <input type="text" class="form-control" id="editPenulis" name="penulis" required>
-              </div>
-              <div class="mb-3">
-                <label for="editTahunTerbit" class="form-label">Tahun Terbit</label>
-                <input type="number" class="form-control" id="editTahunTerbit" name="tahun_terbit" required>
-              </div>
-              <div class="mb-3">
-                <label for="editPenerbit" class="form-label">Penerbit</label>
-                <input type="text" class="form-control" id="editPenerbit" name="penerbit" required>
-              </div>
-              <div class="mb-3">
-                <label for="editStok" class="form-label">Stok</label>
-                <input type="number" class="form-control" id="editStok" name="stok" required>
-              </div>
-              <div class="mb-3">
-                <label for="editKategori" class="form-label">Kategori</label>
-                <select class="form-select" id="editKategori" name="kategori" required>
-                  @foreach ($kategori as $k)
-                    <option value="{{ $k->id }}">{{ $k->nama }}</option>
-                  @endforeach
-                </select>
-              </div>
-              <div class="mb-3">
-                <label for="editFoto" class="form-label">Foto Buku (opsional)</label>
-                <input type="file" class="form-control" id="editFoto" name="foto">
-              </div>
-
-              <button type="submit" class="btn btn-modal-primary">
-                Update Buku
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    {{-- MODAL KONFIRMASI HAPUS --}}
-<div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteLabel" aria-hidden="true">
+{{-- MODAL ALERT SUCCESS --}}
+@if(session('success'))
+<div class="modal fade" id="successModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content" style="border-radius: 18px; background: radial-gradient(circle at top, rgba(30,64,175,0.98), rgba(15,23,42,1)); border: 1px solid rgba(248,113,113,0.6);">
-      <div class="modal-header" style="background: linear-gradient(90deg, #b91c1c, #fb7185); border-top-left-radius: 18px; border-top-right-radius: 18px;">
-        <h5 class="modal-title d-flex align-items-center gap-2" id="confirmDeleteLabel">
-          <i class="fas fa-triangle-exclamation"></i>
-          Konfirmasi Hapus
-        </h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body text-center">
+    <div class="modal-content bg-dark text-light rounded-4 shadow-lg">
+      <div class="modal-body text-center py-4">
+
         <div class="mb-3">
-          <i class="fas fa-trash-can" style="font-size: 2.5rem;"></i>
+          <i class="fas fa-circle-check fa-3x text-success"></i>
         </div>
-        <p class="mb-1" style="font-size: 0.95rem; color: #E5E7EB;">
-          Kamu yakin ingin menghapus buku:
+
+        <h5 class="fw-bold mb-1">Berhasil</h5>
+        <p class="mb-0 text-muted">
+          {{ session('success') }}
         </p>
-        <p class="fw-bold" id="deleteBookTitle" style="color: #fee2e2;"></p>
-        <p class="mb-0" style="font-size: 0.8rem; color: #9CA3AF;">
-          Tindakan ini tidak bisa dibatalkan.
-        </p>
-      </div>
-      <div class="modal-footer d-flex justify-content-between">
-        <button type="button" class="btn btn-sm" data-bs-dismiss="modal"
-                style="border-radius: 999px; background: rgba(15,23,42,0.9); color:#E5E7EB; border:1px solid rgba(148,163,184,0.8);">
-          Batal
-        </button>
-        <button type="button" id="btnConfirmDelete" class="btn btn-sm"
-                style="border-radius: 999px; background: linear-gradient(90deg,#b91c1c,#fb7185); border:none; color:#fff; font-weight:600;">
-          Ya, Hapus
-        </button>
+
       </div>
     </div>
   </div>
 </div>
+@endif
 
 
-  </div> {{-- end .page-wrapper --}}
 
-  {{-- FOOTER GLOBAL KALAU ADA --}}
-  @include('template.footer')
+<div class="container page-wrapper">
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    // Auto fade alert
-    setTimeout(() => {
-      const alertBox = document.getElementById('alert-status');
-      if (alertBox) {
-        alertBox.style.transition = "opacity 0.5s ease, transform 0.5s ease";
-        alertBox.style.opacity = "0";
-        alertBox.style.transform = "translateY(-4px)";
-        setTimeout(() => alertBox.remove(), 400);
-      }
-    }, 3000);
+{{-- HEADER --}}
+<div class="card-dark p-3 mb-3 d-flex justify-content-between align-items-center">
+  <div>
+    <div class="page-title">Manajemen Buku</div>
+    <small class="text-muted">Kelola data buku perpustakaan</small>
+  </div>
 
-    // Modal Edit Buku
-    const editBookModalEl = document.getElementById('editBookModal');
-    if (editBookModalEl) {
-      editBookModalEl.addEventListener('show.bs.modal', function (event) {
-        const button = event.relatedTarget;
+  <button style="background: #76153C;" class="btn btn-danger rounded-pill px-4"
+          data-bs-toggle="modal"
+          data-bs-target="#addBookModal">
+    <i class="fas fa-plus me-1"></i> Tambah Buku
+  </button>
+</div>
 
-        const bukuId      = button.getAttribute('data-bs-id');
-        const judul       = button.getAttribute('data-bs-judul');
-        const penulis     = button.getAttribute('data-bs-penulis');
-        const tahunTerbit = button.getAttribute('data-bs-tahun');
-        const penerbit    = button.getAttribute('data-bs-penerbit');
-        const stok        = button.getAttribute('data-bs-stok');
-        const kategori    = button.getAttribute('data-bs-kategori');
+{{-- SEARCH --}}
+<div class="mb-3 col-md-6">
+  <input type="text" id="searchBook" class="form-control search-input"
+         placeholder="Cari judul, penulis, penerbit...">
+</div>
 
-        const form = editBookModalEl.querySelector('#editBookForm');
+{{-- TABLE --}}
+<div class="card-dark p-3">
+<div class="table-responsive">
+<table class="table text-light align-middle mb-0">
+<thead>
+<tr>
+<th>No</th>
+<th>Foto</th>
+<th>Judul</th>
+<th>Penulis</th>
+<th>Penerbit</th>
+<th>Tahun</th>
+<th>Kategori</th>
+<th>Stok</th>
+<th class="text-center">Aksi</th>
+</tr>
+</thead>
 
-        // generate URL route update
-        let actionUrl = "{{ route('updateBuku', ['buku' => ':id']) }}";
-        actionUrl = actionUrl.replace(':id', bukuId);
-        form.action = actionUrl;
+<tbody>
+@foreach($bukus as $b)
+<tr>
+<td>{{ $loop->iteration }}</td>
 
-        form.querySelector('#editJudul').value        = judul;
-        form.querySelector('#editPenulis').value      = penulis;
-        form.querySelector('#editTahunTerbit').value  = tahunTerbit;
-        form.querySelector('#editPenerbit').value     = penerbit;
-        form.querySelector('#editStok').value         = stok;
+<td>
+@if($b->foto)
+<img src="{{ asset($b->foto) }}" class="book-thumb"
+     data-bs-toggle="modal" data-bs-target="#preview{{ $b->id }}">
+@else
+<span class="text-muted small">Kosong</span>
+@endif
+</td>
 
-        if (kategori) {
-          form.querySelector('#editKategori').value = kategori;
-        }
-      });
+<td>{{ $b->judul }}</td>
+<td>{{ $b->penulis }}</td>
+<td>{{ $b->penerbit }}</td>
+<td>{{ $b->tahun_terbit }}</td>
+<td>{{ $b->kategori->nama ?? '-' }}</td>
+<td><span class="badge bg-success">{{ $b->stok }}</span></td>
+
+<td class="text-center">
+<button class="btn btn-sm btn-warning"
+        data-bs-toggle="modal"
+        data-bs-target="#edit{{ $b->id }}">
+<i class="fas fa-edit"></i>
+</button>
+
+<button class="btn btn-sm btn-danger"
+        data-bs-toggle="modal"
+        data-bs-target="#delete{{ $b->id }}">
+<i class="fas fa-trash"></i>
+</button>
+</td>
+</tr>
+
+{{-- PREVIEW FOTO --}}
+@if($b->foto)
+<div class="modal fade" id="preview{{ $b->id }}">
+<div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal-content bg-dark text-light">
+<div class="modal-body text-center">
+<img src="{{ asset($b->foto) }}" class="img-fluid rounded">
+</div>
+</div>
+</div>
+</div>
+@endif
+
+{{-- MODAL EDIT --}}
+<div class="modal fade" id="edit{{ $b->id }}">
+<div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal-content bg-dark text-light">
+<form action="{{ route('updateBuku',$b->id) }}"
+      method="POST" enctype="multipart/form-data">
+@csrf
+
+<div class="modal-header border-0">
+<h5 class="text-warning">Edit Buku</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<div class="row g-3">
+<div class="col-md-6">
+<label>Judul</label>
+<input name="judul" class="form-control" value="{{ $b->judul }}" required>
+</div>
+
+<div class="col-md-6">
+<label>Penulis</label>
+<input name="penulis" class="form-control" value="{{ $b->penulis }}">
+</div>
+
+<div class="col-md-6">
+<label>Penerbit</label>
+<input name="penerbit" class="form-control" value="{{ $b->penerbit }}">
+</div>
+
+<div class="col-md-6">
+<label>Keterangan</label>
+<input name="keterangan" class="form-control" value="{{ $b->keterangan }}">
+</div>
+
+<div class="col-md-3">
+<label>Tahun</label>
+<input name="tahun_terbit" class="form-control" value="{{ $b->tahun_terbit }}">
+</div>
+
+<div class="col-md-3">
+<label>Stok</label>
+<input name="stok" class="form-control" value="{{ $b->stok }}">
+</div>
+
+<div class="col-md-12">
+  <label>Kategori</label>
+  <select name="kategori" class="form-select" required>
+    @foreach($kategori as $k)
+      <option value="{{ $k->id }}"
+        {{ $b->kategori_id == $k->id ? 'selected' : '' }}>
+        {{ $k->nama }}
+      </option>
+    @endforeach
+  </select>
+</div>
+
+
+<div class="col-md-12">
+<label>Foto Buku (opsional)</label>
+@if($b->foto)
+<img src="{{ asset($b->foto) }}" class="d-block mb-2 rounded" width="120">
+@endif
+<input type="file" name="foto" class="form-control">
+<small class="text-muted">Kosongkan jika tidak ingin mengganti foto</small>
+</div>
+</div>
+</div>
+
+<div class="modal-footer border-0">
+  <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">
+    Batal
+  </button>
+  <button type="submit" class="btn btn-success">
+    Simpan
+  </button>
+</div>
+
+</form>
+</div>
+</div>
+</div>
+
+{{-- DELETE --}}
+<div class="modal fade" id="delete{{ $b->id }}">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content bg-dark text-light">
+<div class="modal-body">
+Yakin hapus <b>{{ $b->judul }}</b>?
+</div>
+<div class="modal-footer border-0">
+<button class="btn btn-outline-light" data-bs-dismiss="modal">Batal</button>
+<form action="{{ route('deleteBuku',$b->id) }}" method="POST">
+@csrf @method('DELETE')
+<button class="btn btn-danger">Hapus</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+
+@endforeach
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+
+{{-- MODAL TAMBAH --}}
+<div class="modal fade" id="addBookModal">
+<div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal-content bg-dark text-light">
+<form action="{{ route('tambahBuku') }}" method="POST" enctype="multipart/form-data">
+@csrf
+<div class="modal-header border-0">
+<h5 class="text-success">Tambah Buku</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+<div class="row g-3">
+<input name="judul" class="form-control" placeholder="Judul" required autofocus>
+<input name="penulis" class="form-control" placeholder="Penulis">
+<input name="penerbit" class="form-control" placeholder="Penerbit">
+<input name="tahun_terbit" class="form-control" placeholder="Tahun">
+<input name="keterangan" class="form-control" placeholder="Keterangan">
+<input name="stok" class="form-control" placeholder="Stok">
+ {{-- KATEGORI --}}
+    <div class="col-md-12">
+      <label>Kategori</label>
+      <select name="kategori" class="form-select" required>
+        <option value="">-- Pilih Kategori --</option>
+        @foreach($kategori as $k)
+          <option value="{{ $k->id }}">{{ $k->nama }}</option>
+        @endforeach
+      </select>
+    </div>
+<input type="file" name="foto" class="form-control">
+</div>
+</div>
+
+<div class="modal-footer border-0">
+<button class="btn btn-outline-light" data-bs-dismiss="modal">Batal</button>
+<button class="btn btn-success">Tambah</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+
+@include('template.footer')
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById('searchBook').addEventListener('keyup',function(){
+const k=this.value.toLowerCase();
+document.querySelectorAll('tbody tr').forEach(r=>{
+r.style.display=r.innerText.toLowerCase().includes(k)?'':'none';
+});
+});
+
+ document.addEventListener('DOMContentLoaded', function () {
+    const successModal = document.getElementById('successModal');
+    if (successModal) {
+      const modal = new bootstrap.Modal(successModal);
+      modal.show();
+
+      // auto close 2.5 detik
+      setTimeout(() => {
+        modal.hide();
+      }, 2500);
     }
-     // ===== MODAL KONFIRMASI HAPUS =====
-  const confirmDeleteModalEl = document.getElementById('confirmDeleteModal');
-  let currentDeleteForm = null;
-
-  if (confirmDeleteModalEl) {
-    confirmDeleteModalEl.addEventListener('show.bs.modal', function (event) {
-      const button = event.relatedTarget;
-
-      // ambil id buku & judul dari data attribute
-      const bukuId = button.getAttribute('data-bs-id');
-      const judul  = button.getAttribute('data-bs-judul');
-
-      // update teks di modal
-      const titleEl = document.getElementById('deleteBookTitle');
-      if (titleEl) {
-        titleEl.textContent = judul || '(Tanpa judul)';
-      }
-
-      // simpan form yang sesuai dengan buku ini
-      currentDeleteForm = button.closest('td').querySelector('form');
-    });
-
-    // tombol "Ya, Hapus"
-    const btnConfirmDelete = document.getElementById('btnConfirmDelete');
-    if (btnConfirmDelete) {
-      btnConfirmDelete.addEventListener('click', function () {
-        if (currentDeleteForm) {
-          currentDeleteForm.submit();
-        }
-      });
-    }
-  }
-  </script>
+  });
+</script>
 
 </body>
 </html>
